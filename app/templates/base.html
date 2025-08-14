@@ -1,0 +1,42 @@
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>SnipLink — Simple URL Shortener</title>
+    <meta name="description" content="A clean and simple URL shortener with stats and QR codes.">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🔗</text></svg>">
+    <script defer src="{{ url_for('static', filename='script.js') }}"></script>
+  </head>
+  <body class="bg-slate-50 text-slate-800">
+    <header class="max-w-3xl mx-auto px-4 py-8">
+      <h1 class="text-3xl md:text-4xl font-extrabold tracking-tight">SnipLink</h1>
+      <p class="text-slate-600 mt-1">Shorten links, share easily, track clicks.</p>
+    </header>
+
+    <main class="max-w-3xl mx-auto px-4">
+      {% with messages = get_flashed_messages(with_categories=True) %}
+      {% if messages %}
+      <div class="space-y-2 mb-6">
+        {% for category, msg in messages %}
+          <div class="p-3 rounded-xl border {{ 'border-emerald-300 bg-emerald-50 text-emerald-800' if category == 'success' else 'border-rose-300 bg-rose-50 text-rose-800' }}">
+            {{ msg }}
+          </div>
+        {% endfor %}
+      </div>
+      {% endif %}
+      {% endwith %}
+
+      {% block content %}{% endblock %}
+    </main>
+
+    <footer class="max-w-3xl mx-auto px-4 py-10 text-sm text-slate-500">
+      <div class="flex items-center justify-between">
+        <span>© {{ 2025 }} SnipLink</span>
+        <a class="underline" href="https://github.com/">Source</a>
+      </div>
+    </footer>
+  </body>
+</html>

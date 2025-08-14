@@ -1,0 +1,21 @@
+
+{% extends "base.html" %}
+{% block content %}
+  <div class="bg-white rounded-2xl shadow p-6 mb-8 border border-slate-100">
+    <h2 class="text-xl font-bold mb-4">Stats</h2>
+    <div class="space-y-2 text-sm">
+      <div><span class="text-slate-500">Short link:</span> <a class="text-indigo-700 underline" href="{{ short_url }}" target="_blank">{{ short_url }}</a></div>
+      <div class="truncate"><span class="text-slate-500">Destination:</span> {{ item.original_url }}</div>
+      <div><span class="text-slate-500">Created:</span> {{ item.created_at.strftime('%Y-%m-%d %H:%M UTC') }}</div>
+      <div><span class="text-slate-500">Clicks:</span> {{ item.clicks }}</div>
+      <div><span class="text-slate-500">Last accessed:</span> {{ item.last_accessed.strftime('%Y-%m-%d %H:%M UTC') if item.last_accessed else '—' }}</div>
+      <div><span class="text-slate-500">Expires:</span> {{ item.expires_at.strftime('%Y-%m-%d %H:%M UTC') if item.expires_at else 'Never' }}</div>
+      <div><span class="text-slate-500">Creator IP:</span> {{ item.creator_ip or '—' }} <span class="text-slate-400">(stored for demo only)</span></div>
+      <div><span class="text-slate-500">User agent:</span> {{ item.user_agent or '—' }}</div>
+    </div>
+    <div class="mt-4 flex items-center gap-3">
+      <a class="rounded-xl border px-4 py-2 hover:bg-slate-50" href="{{ url_for('routes.qr', code=item.code) }}" target="_blank">Open QR</a>
+      <a class="rounded-xl border px-4 py-2 hover:bg-slate-50" href="{{ url_for('routes.index', new=item.code) }}">Copy short link</a>
+    </div>
+  </div>
+{% endblock %}
